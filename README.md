@@ -1,209 +1,697 @@
-[FORO-reactiva-calificaciones.md](https://github.com/user-attachments/files/30489720/FORO-reactiva-calificaciones.md)
+[MEDITRACK-calificaciones.md](https://github.com/user-attachments/files/30489821/MEDITRACK-calificaciones.md)
 
-# 📋 Calificación del Foro — Fundamentos de la Programación Reactiva
+# 📋 Calificación — Tarea Práctica MediTrack
 
 **Asignatura:** Programación Avanzada · **NRC:** 30405
-**Foro:** *Fundamentos de la Programación Reactiva con Project Reactor y Spring WebFlux*
-**Discusión Moodle:** `d=95763` · **Mensajes:** 129 (1 del docente + **128 de estudiantes**) · **Estudiantes:** 43
-**Ventana de participación:** 23/07/2026 18:02 → 26/07/2026 22:04
-**Fuente:** `202650_30405_ Fundamentos técnicos _ Aula.html`
-
-> Este es el foro contenido en el archivo que se indicó. Es **distinto** del foro de JUnit (`d=95764`), que quedó guardado como `tsconfig.html` y se calificó en `FORO-junit-calificaciones-REVISADO.md`. Los dos foros se llaman casi igual en Moodle.
+**Tarea:** *MediTrack — Servicio Reactivo de Citas Médicas con Pruebas Unitarias*
+**Carpeta:** `202650_30405-Examen_Tercer_Parcial` · **Estudiantes:** 45 · **Puntaje:** 20 puntos
 
 ---
 
-## ⚖️ Criterio de corrección
+## ⚖️ Método de calificación
 
-Rúbrica del enunciado: **Profundidad 4 · Réplicas 4 · Enfoque 2 = 10 puntos.**
+La rúbrica define **solo tres niveles por criterio: 1 (Bajo) · 3 (Medio) · 5 (Alto)**. Apliqué esa escala tal cual, sin inventar valores intermedios. Cada criterio se resolvió con evidencia verificable, no con la lectura del PDF:
 
-| | 🟥 Bajo (1) | 🟨 Medio (2) | 🟩 Alto (3–4) |
-|---|---|---|---|
-| **Profundidad** | Definiciones copiadas sin explicación; confunde conceptos clave | Explica correctamente pero de forma superficial; poco fundamento | Argumenta con precisión, relaciona conceptos y respalda con **código/documentación oficial** |
-| **Réplicas** | No replica o solo "de acuerdo" | Replica a 1 aportando algo | Replica a ≥2 con crítica constructiva que **corrige, complementa o propone alternativas** |
-| **Enfoque** | Habla de su avance o describe su solución | Mezcla concepto con reporte de actividad | Se centra 100 % en fundamentos técnicos |
+| Fuente | Qué verifiqué |
+|---|---|
+| **Repositorios clonados** (44 de 45) | Código real de `Appointment`, `AppointmentService`, `AppointmentController` y las clases de prueba, leído desde la rama `main`/`master` |
+| **`git log --all`** | Número de commits, mensajes semánticos, ramas por actividad y **fecha exacta de cada commit** |
+| **`git ls-tree`** | Qué archivos llegaron realmente a `main` frente a los que quedaron solo en ramas |
+| **PDF de evidencias** | Enlace al repositorio y capturas de `mvn test` / `curl` |
 
-**Nota metodológica importante:** el descriptor de Réplicas de **este** foro es más amplio que el del foro de JUnit — admite *"corrige, **complementa** o propone alternativas"*, mientras que el de JUnit exigía corrección o caso límite. **Apliqué el descriptor tal como está escrito aquí**, no el baremo del otro foro. Por eso el nivel Alto en Réplicas es más alcanzable y 22 de 43 obtienen el 4.0.
+> **No hay Maven en este entorno**, así que no ejecuté `mvn test`. La verificación de las pruebas es estática (presencia y contenido real de `@Test`, `StepVerifier`, `assertNotSame`, `expectNextCount`, `verifyError`) más la captura del PDF.
 
-**Reglas de desempate en Profundidad:**
-- **4.0** — ≥2 ejes desarrollados · código correcto · documentación pertinente citada · una distinción propia ausente del enunciado.
-- **3.5** — falta una de esas cuatro condiciones.
-- **3.0** — desarrollo correcto y fundamentado, pero **sin código** o **sin referencias**, o con imprecisiones de redacción que degradan la exposición.
-- **2.5** — sin código **y** sin referencias, o aporte inicial muy breve.
-- **2.0** — parafrasea el enunciado sin aporte propio.
+### Umbrales aplicados
 
----
+**C1 · Modelo inmutable** — **5:** clase `final`, sin setters, copia defensiva en constructor **y** getter, y getter de solo lectura (`List.copyOf` / `Collections.unmodifiableList`). **3:** sin setters pero falta una de las dos copias o la clase no es `final`. **1:** mutable o expone la lista interna.
 
-## ⚠️ Advertencia sobre la fuente
+**C2 · Flujo reactivo** — **5:** `filter` + `map` + `defaultIfEmpty` + `switchIfEmpty(Mono.error(...))`, cero `block()` **y cada operador justificado con un comentario** (lo pide el enunciado de forma expresa: *«Comenta en el código por qué usaste cada operador. Esa justificación se califica»*). **3:** devuelve `Mono`/`Flux` con los operadores pero sin justificar, o le falta alguno. **1:** `block()` o procesamiento imperativo.
 
-La página se guardó en **vista plana**: no hay marcadores de anidamiento (`En respuesta a`), así que **no es posible verificar desde el archivo a cuántos compañeros distintos replicó cada alumno** cuando no lo nombra. En esos casos evalué el contenido de las réplicas sin penalizar el conteo. Sí penalicé los casos en que **el propio texto demuestra que las dos réplicas son la misma** (Angie Alvarado, Juan Quinteros).
+**C3 · Pruebas** — **5:** modelo (getters + `assertNotSame`) **y** los tres casos reactivos (`expectNextCount(3)`, `defaultIfEmpty`, error de `findById`), con patrón **AAA** explícito. **3:** hay pruebas pero falta alguno de esos elementos. **1:** sin pruebas.
+
+**C4 · API, Git y evidencias** — **5:** endpoints `Flux`/`Mono` en `/api/appointments`, **una rama por actividad (4 `feature/`)**, `main` con el trabajo integrado y ≥70 % de commits semánticos. **3:** endpoints correctos pero faltan ramas, `main` incompleta o mensajes no semánticos. **1:** todo a `main` de golpe o sin endpoints.
 
 ---
 
-## 🔬 Verificaciones automáticas sobre los 128 mensajes
+## ⏰ Penalización por fecha: **no aplica a nadie**
 
-### 1. Coincidencia textual entre estudiantes
-8-gramas, Jaccard sobre el conjunto menor:
+Instrucción: −4 puntos si hay commits posteriores al **24/07/2026 23:00**.
 
-```
-  4.7 %   Fernando Sáenz     ~ Carlos Guanoluisa    ← par más alto del foro
-  2.9 %   Francis Pérez      ~ John Aucanzhala
-  2.6 %   Steven Caluña      ~ Samantha Novillo
-  2.6 %   Martha Lapuerta    ~ Camila Maldonado
-```
+Extraje la fecha de **los 306 commits** de los 44 repositorios con `git log --date=iso-strict` y las normalicé a hora de Ecuador (UTC−5); 26 commits venían registrados en UTC y los convertí explícitamente.
 
-**Ningún par supera el 5 %. Sin indicio de copia entre estudiantes.**
-
-### 2. Rastros de plantilla de IA sin depurar
-**Ninguno.** Barrí los 128 mensajes buscando instrucciones dirigidas al alumno (*"debes adaptarlo"*, *"modelos para las réplicas"*, *"reemplaza aquí"*, *"[tu nombre]"*). **Cero coincidencias** — a diferencia del foro de JUnit, donde apareció un caso.
-
-### 3. Fragmento de código en el aporte inicial
-**7 de 43 sin ningún código:** Daniel Cuñez · Fabricio Baquero · Juan Albarracín · Keila Galeano · Klever Armijos · Milena Ibarra · Steven Caluña.
-
-### 4. Referencias en el aporte inicial
-**17 de 43** no citan ninguna fuente en su primer mensaje.
-
-### 5. Ejes trabajados
-
-| Eje | Menciones | | Combinación | Alumnos |
-|---|:--:|---|---|:--:|
-| **Eje 1** — Modelo reactivo vs. imperativo | **25** | | Ejes 1 y 3 | 12 |
-| **Eje 3** — Operadores de transformación | **16** | | no declara eje | 12 |
-| Eje 2 — Mono/Flux y contrato | 11 | | Ejes 1 y 2 | 4 |
-| Eje 6 — Arquitectura por capas | 6 | | Ejes 1 y 4 | 3 |
-| Eje 4 — Manejo reactivo de errores | 5 | | otras | 12 |
-| Eje 7 — Validaciones y calidad | **2** | | | |
-| **Eje 5 — WebClient** | **0** | | | |
-
-**El Eje 5 (consumo de servicios externos con `WebClient`) no fue trabajado por nadie** como eje declarado; solo aparece mencionado de pasada dentro de otros ejes. Los Ejes 4 y 7 casi tampoco. El debate se concentró en el modelo de ejecución y los operadores.
-
-### 6. Errores técnicos del paradigma reactivo
-Barrí los cuatro errores canónicos — confundir `map` con `flatMap`, afirmar que un Publisher emite sin suscripción, presentar `block()` como aceptable en producción, describir `Mono`/`Flux` como colecciones ya resueltas. **Cero casos.** El grupo domina los fundamentos con solidez; a diferencia del foro de JUnit, **aquí no hubo un error compartido que separara al grupo.**
+**Resultado: 0 estudiantes con commits fuera de plazo.** El más ajustado es **David Saraguro**, con su último commit el 24/07 a las **22:04** — 56 minutos antes del corte. Le siguen Edison Chiluiza (21:59) y Samantha Novillo (21:27).
 
 ---
 
 ## 📊 Calificaciones
 
-| # | Estudiante | Msj | Prof. /4 | Rép. /4 | Enf. /2 | **Nota /10** | Moodle /20 |
+| # | Estudiante | C1 | C2 | C3 | C4 | **Nota /20** | Último commit |
 |---|---|:--:|:--:|:--:|:--:|:--:|:--:|
-| 1 | HUGO EDUARDO MONTACHANA SIZA | 4 | 4.0 | 4.0 | 2.0 | **10.0** | 20 |
-| 2 | HARVEY JOEL FONSECA ESCOBAR | 3 | 4.0 | 4.0 | 2.0 | **10.0** | 20 |
-| 3 | JOHN ANDERSON AUCANZHALA CRIOLLO | 3 | 3.5 | 4.0 | 2.0 | **9.5** | 19 |
-| 4 | CARLOS VICENTE MENESES MORALES | 3 | 3.5 | 4.0 | 2.0 | **9.5** | 19 |
-| 5 | ANA ALEJANDRA ROSERO CHILUISA | 3 | 3.5 | 4.0 | 2.0 | **9.5** | 19 |
-| 6 | CATERINE ROCIO MUZO SAMUEZA | 3 | 3.5 | 4.0 | 2.0 | **9.5** | 19 |
-| 7 | KEILA ESTEFANIA GALEANO ALVAREZ | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 |
-| 8 | JOSE HUGO GRANDE VELASQUEZ | 3 | 3.5 | 3.5 | 2.0 | **9.0** | 18 |
-| 9 | FRANCIS LEONELA PEREZ MORENO | 3 | 3.5 | 3.5 | 2.0 | **9.0** | 18 |
-| 10 | DAVID JOEL SARAGURO RENDON | 3 | 3.5 | 3.5 | 2.0 | **9.0** | 18 |
-| 11 | PABLO LEONARDO DEFAZ AREQUIPA | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 |
-| 12 | CARLOS ANDRES GUANOLUISA TORRES | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 |
-| 13 | EDISON JAVIER CHILUIZA GUALPA | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 |
-| 14 | MIGUEL ANGEL MOROCHO PILATAXI | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 |
-| 15 | DANIEL ALFONSO CHAVEZ TAMAYO | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 |
-| 16 | DARWIN PATRICIO GANAN LUGMAÑA | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 |
-| 17 | TIFFANI NATHALIA TORRES DIAZ | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 |
-| 18 | MILTON ARIEL CUEVA GUAMINGO | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 |
-| 19 | BRUNO ALEJANDRO TOBAR IGUASNIA | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 |
-| 20 | KATHERINE ELIZABETH VARGAS MEDINA | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 |
-| 21 | CAMILA JOSE MALDONADO REINA | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 |
-| 22 | VERONICA JANETH YAMPUEZAN BURBANO | 3 | 3.0 | 3.5 | 2.0 | **8.5** | 17 |
-| 23 | JERSON JOEL CALDERON LLUMIQUINGA | 3 | 2.5 | 4.0 | 2.0 | **8.5** | 17 |
-| 24 | MARTHA PATRICIA LAPUERTA QUINATOA | 3 | 3.0 | 3.5 | 2.0 | **8.5** | 17 |
-| 25 | MARIBEL JACKELINE AMAGUAÑA REINOSO | 3 | 2.5 | 4.0 | 2.0 | **8.5** | 17 |
-| 26 | DALINDA ANABEL MOLINA FIGUEROA | 3 | 2.5 | 4.0 | 2.0 | **8.5** | 17 |
-| 27 | JUAN DIEGO ALBARRACIN HIDALGO | 3 | 2.5 | 4.0 | 2.0 | **8.5** | 17 |
-| 28 | DENNIS ALEXANDER ANDRADE GUAMAN | 3 | 3.0 | 3.5 | 2.0 | **8.5** | 17 |
-| 29 | ANGIE NICOLE ALVARADO ALCIVAR | 3 | 3.0 | 3.0 | 2.0 | **8.0** | 16 |
-| 30 | ANTHONY SAMIR LEON JATIVA | 3 | 2.5 | 3.5 | 2.0 | **8.0** | 16 |
-| 31 | FABRICIO FERNANDO BAQUERO LOPEZ | 3 | 2.5 | 3.5 | 2.0 | **8.0** | 16 |
-| 32 | SAMANTHA SOLEDAD NOVILLO BETANCOURT | 3 | 2.5 | 3.0 | 2.0 | **7.5** | 15 |
-| 33 | JUAN FERNANDO QUINTEROS SAGUMA | 3 | 3.0 | 2.5 | 2.0 | **7.5** | 15 |
-| 34 | KLEVER STALIN ARMIJOS HURTADO | 3 | 2.0 | 3.5 | 2.0 | **7.5** | 15 |
-| 35 | LILIANA ELIZABETH LESANO TIPANTUÑA | 3 | 2.5 | 3.0 | 2.0 | **7.5** | 15 |
-| 36 | ALEX JAVIER CANCHIGNIA VASCO | 2 | 3.0 | 2.0 | 2.0 | **7.0** | 14 |
-| 37 | JAVIER NEICER BRAVO MACIAS | 3 | 2.0 | 3.0 | 2.0 | **7.0** | 14 |
-| 38 | STEVEN GERMAN CALUÑA ROJAS | 3 | 2.0 | 3.0 | 2.0 | **7.0** | 14 |
-| 39 | JENNIFER NATHALY LOOR MECIAS | 3 | 3.0 | 1.5 | 2.0 | **6.5** | 13 |
-| 40 | FERNANDO DANIEL SAENZ NOGALES | 3 | 3.0 | 1.5 | 2.0 | **6.5** | 13 |
-| 41 | JONATHAN MIGUEL MORETA GUAMAN | 2 | 2.5 | 2.0 | 2.0 | **6.5** | 13 |
-| 42 | DANIEL ENRIQUE CUÑEZ PAGUAY | 3 | 2.5 | 1.5 | 2.0 | **6.0** | 12 |
-| 43 | MILENA MICHELL IBARRA DIAZ | 3 | 2.0 | 2.0 | 2.0 | **6.0** | 12 |
+| 1 | ANGIE NICOLE ALVARADO ALCIVAR | 5 | 5 | 5 | 5 | **20** | 2026-07-24 07:18 |
+| 2 | BRUNO ALEJANDRO TOBAR IGUASNIA | 5 | 5 | 5 | 5 | **20** | 2026-07-23 23:31 |
+| 3 | CARLOS ANDRES GUANOLUISA TORRES | 5 | 5 | 5 | 5 | **20** | 2026-07-23 21:54 |
+| 4 | DANIEL ALFONSO CHAVEZ TAMAYO | 5 | 5 | 5 | 5 | **20** | 2026-07-23 22:38 |
+| 5 | DENNIS ALEXANDER ANDRADE GUAMAN | 5 | 5 | 5 | 5 | **20** | 2026-07-24 09:56 |
+| 6 | EDISON JAVIER CHILUIZA GUALPA | 5 | 5 | 5 | 5 | **20** | 2026-07-24 21:59 |
+| 7 | FABRICIO FERNANDO BAQUERO LOPEZ | 5 | 5 | 5 | 5 | **20** | 2026-07-24 14:12 |
+| 8 | FERNANDO DANIEL SAENZ NOGALES | 5 | 5 | 5 | 5 | **20** | 2026-07-24 11:35 |
+| 9 | HARVEY JOEL FONSECA ESCOBAR | 5 | 5 | 5 | 5 | **20** | 2026-07-23 22:54 |
+| 10 | JOSE HUGO GRANDE VELASQUEZ | 5 | 5 | 5 | 5 | **20** | 2026-07-23 19:49 |
+| 11 | JUAN FERNANDO QUINTEROS SAGUMA | 5 | 5 | 5 | 5 | **20** | 2026-07-23 21:08 |
+| 12 | KATHERINE ELIZABETH VARGAS MEDINA | 5 | 5 | 5 | 5 | **20** | 2026-07-23 23:52 |
+| 13 | KLEVER STALIN ARMIJOS HURTADO | 5 | 5 | 5 | 5 | **20** | 2026-07-24 15:37 |
+| 14 | MIGUEL ANGEL MOROCHO PILATAXI | 5 | 5 | 5 | 5 | **20** | 2026-07-24 00:47 |
+| 15 | MILTON ARIEL CUEVA GUAMINGO | 5 | 5 | 5 | 5 | **20** | 2026-07-23 21:26 |
+| 16 | STEVEN GERMAN CALUNA ROJAS | 5 | 5 | 5 | 5 | **20** | 2026-07-24 14:03 |
+| 17 | ALEX JAVIER CANCHIGNIA VASCO | 5 | 5 | 5 | 3 | **18** | 2026-07-23 23:25 |
+| 18 | ANTHONY SAMIR LEON JATIVA | 5 | 5 | 5 | 3 | **18** | 2026-07-24 19:40 |
+| 19 | CAMILA JOSE MALDONADO REINA | 5 | 5 | 5 | 3 | **18** | 2026-07-24 20:34 |
+| 20 | CARLOS VICENTE MENESES MORALES | 5 | 5 | 5 | 3 | **18** | 2026-07-23 21:32 |
+| 21 | CATERINE ROCIO MUZO SAMUEZA | 5 | 5 | 5 | 3 | **18** | 2026-07-24 15:18 |
+| 22 | DALINDA ANABEL MOLINA FIGUEROA | 5 | 5 | 5 | 3 | **18** | 2026-07-24 16:30 |
+| 23 | DANIEL ENRIQUE CUNEZ PAGUAY | 5 | 5 | 3 | 5 | **18** | 2026-07-23 22:11 |
+| 24 | DAVID JOEL SARAGURO RENDON | 5 | 5 | 5 | 3 | **18** | 2026-07-24 22:04 |
+| 25 | DAVID LEANDRO CORREA BELTRAN | 5 | 5 | 3 | 5 | **18** | 2026-07-24 15:44 |
+| 26 | FRANCIS LEONELA PEREZ MORENO | 5 | 5 | 5 | 3 | **18** | 2026-07-24 20:08 |
+| 27 | HUGO EDUARDO MONTACHANA SIZA | 5 | 5 | 5 | 3 | **18** | 2026-07-24 02:02 |
+| 28 | JENNIFER NATHALY LOOR MECIAS | 5 | 5 | 5 | 3 | **18** | 2026-07-24 15:34 |
+| 29 | JONATHAN MIGUEL MORETA GUAMAN | 5 | 5 | 5 | 3 | **18** | 2026-07-24 12:07 |
+| 30 | JUAN DIEGO ALBARRACIN HIDALGO | 5 | 5 | 5 | 3 | **18** | 2026-07-24 04:05 |
+| 31 | LILIANA ELIZABETH LESANO TIPANTUNA | 5 | 5 | 5 | 3 | **18** | 2026-07-23 22:22 |
+| 32 | MARIBEL JACKELINE AMAGUANA REINOSO | 5 | 5 | 3 | 5 | **18** | 2026-07-23 23:12 |
+| 33 | SAMANTHA SOLEDAD NOVILLO BETANCOURT | 5 | 3 | 5 | 5 | **18** | 2026-07-24 21:27 |
+| 34 | TIFFANI NATHALIA TORRES DIAZ | 5 | 5 | 5 | 3 | **18** | 2026-07-24 01:50 |
+| 35 | ANA ALEJANDRA ROSERO CHILUISA | 3 | 5 | 3 | 5 | **16** | 2026-07-23 23:30 |
+| 36 | DARWIN PATRICIO GANAN LUGMANA | 5 | 5 | 3 | 3 | **16** | 2026-07-24 00:06 |
+| 37 | JERSON JOEL CALDERON LLUMIQUINGA | 5 | 3 | 3 | 5 | **16** | 2026-07-24 11:00 |
+| 38 | MARTHA PATRICIA LAPUERTA QUINATOA | 5 | 3 | 5 | 3 | **16** | 2026-07-23 21:23 |
+| 39 | MILENA MICHELL IBARRA DIAZ | 5 | 3 | 5 | 3 | **16** | 2026-07-23 21:20 |
+| 40 | VERONICA JANETH YAMPUEZAN BURBANO | 5 | 5 | 3 | 3 | **16** | 2026-07-24 01:04 |
+| 41 | JAVIER NEICER BRAVO MACIAS | 5 | 3 | 3 | 3 | **14** | 2026-07-23 23:22 |
+| 42 | JOHN ANDERSON AUCANZHALA CRIOLLO | 5 | 3 | 3 | 3 | **14** | 2026-07-23 21:15 |
+| 43 | KEILA ESTEFANIA GALEANO ALVAREZ | 5 | 3 | 3 | 3 | **14** | 2026-07-23 22:12 |
+| 44 | PABLO LEONARDO DEFAZ AREQUIPA | 5 | 3 | 3 | 3 | **14** | 2026-07-24 00:03 |
+| 45 | ELSA JANNETH PILATAXI MALQUIN | 1 | 1 | 1 | 1 | **4** | — |
 
-**Promedio del curso: 8.35 / 10** (vs. 8.09 en el foro de JUnit)
-**Distribución:** 10.0 → 2 · 9.5 → 4 · 9.0 → 15 · 8.5 → 7 · 8.0 → 3 · 7.5 → 4 · 7.0 → 3 · 6.5 → 3 · 6.0 → 2
+**Promedio: 17.78 / 20**
+**Distribución:** 20/20 → 16 · 18/20 → 18 · 16/20 → 6 · 14/20 → 4 · 4/20 → 1
 
-| Criterio | 4.0 | 3.5 | 3.0 | 2.5 | 2.0 | 1.5 |
-|---|:--:|:--:|:--:|:--:|:--:|:--:|
-| **Profundidad** | 2 | 7 | 20 | 10 | 4 | 0 |
-| **Réplicas** | 22 | 9 | 5 | 1 | 3 | 3 |
-| **Enfoque** | — | — | — | — | **43 con 2.0** | — |
+| Criterio | Nivel Alto (5) | Nivel Medio (3) | Nivel Bajo (1) |
+|---|:--:|:--:|:--:|
+| C1 · Modelo inmutable | 43 | 1 | 1 |
+| C2 · Flujo reactivo | 36 | 8 | 1 |
+| C3 · Pruebas | 33 | 11 | 1 |
+| C4 · API, Git y evidencias | 22 | 22 | 1 |
+---
+
+## 🧾 Fichas individuales
+
+Cada ficha indica el puntaje por criterio y **la evidencia concreta** que lo sustenta.
+
+### 1. ANGIE NICOLE ALVARADO ALCIVAR — **20/20**
+
+`https://github.com/Angieal56/MediTracker_WebFlux.git` · 5 commits · último 2026-07-24 07:18
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (5 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×1 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (14 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 5/5 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 2. BRUNO ALEJANDRO TOBAR IGUASNIA — **20/20**
+
+`https://github.com/BrunoTobar07/PROGR.AV_EX_2P_BRUNO_TOBAR.git` · 9 commits · último 2026-07-23 23:31
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (6 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (15 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 9/9 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 3. CARLOS ANDRES GUANOLUISA TORRES — **20/20**
+
+`https://github.com/CarlosAndresGT/Examen_P2_Guanoluisa` · 5 commits · último 2026-07-23 21:54
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (13 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (12 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 5/5 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 4. DANIEL ALFONSO CHAVEZ TAMAYO — **20/20**
+
+`` · 9 commits · último 2026-07-23 22:38
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (7 bloques). |
+| **C3 · Pruebas** | **5** | 6 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (18 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 9/9 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 5. DENNIS ALEXANDER ANDRADE GUAMAN — **20/20**
+
+`https://github.com/Dennis-Andrade/MediTrack-Servicio-` · 8 commits · último 2026-07-24 09:56
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (5 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (15 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 8/8 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 6. EDISON JAVIER CHILUIZA GUALPA — **20/20**
+
+`https://github.com/ejchiluiza/meditrack` · 6 commits · último 2026-07-24 21:59
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (10 bloques). |
+| **C3 · Pruebas** | **5** | 8 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (23 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 6/6 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 7. FABRICIO FERNANDO BAQUERO LOPEZ — **20/20**
+
+`https://github.com/Bakerlop/Baquero_Fabricio_MediTrack_P3` · 6 commits · último 2026-07-24 14:12
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (9 bloques). |
+| **C3 · Pruebas** | **5** | 6 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (17 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 6/6 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 8. FERNANDO DANIEL SAENZ NOGALES — **20/20**
+
+`https://github.com/FernandoSaenz01/meditrack.git` · 6 commits · último 2026-07-24 11:35
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (10 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×1 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (15 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 6/6 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 9. HARVEY JOEL FONSECA ESCOBAR — **20/20**
+
+`https://github.com/hjfonseca/PruebaParcial_FonsecaHarvey_ProgAvanzada` · 5 commits · último 2026-07-23 22:54
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (10 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×1 y los tres casos reactivos (`expectNextCount`×2, `defaultIfEmpty`, error×1), con patrón AAA (11 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 5/5 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 10. JOSE HUGO GRANDE VELASQUEZ — **20/20**
+
+`https://github.com/JoHugo22/MediTrack.git` · 6 commits · último 2026-07-23 19:49
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (8 bloques). |
+| **C3 · Pruebas** | **5** | 6 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (18 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 6/6 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 11. JUAN FERNANDO QUINTEROS SAGUMA — **20/20**
+
+`https://github.com/JuanFer29/meditrack-reactive-appointments` · 7 commits · último 2026-07-23 21:08
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (11 bloques). |
+| **C3 · Pruebas** | **5** | 7 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (21 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 7/7 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 12. KATHERINE ELIZABETH VARGAS MEDINA — **20/20**
+
+`https://github.com/elizakat/MediTrack` · 6 commits · último 2026-07-23 23:52
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (7 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (15 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 5/6 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 13. KLEVER STALIN ARMIJOS HURTADO — **20/20**
+
+`https://github.com/SEAbyteEC/espe_meditrack.git` · 6 commits · último 2026-07-24 15:37
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×3, `map`×1, `defaultIfEmpty`×2, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (13 bloques). |
+| **C3 · Pruebas** | **5** | 6 pruebas: modelo con `assertNotSame`×1 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (18 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 6/6 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 14. MIGUEL ANGEL MOROCHO PILATAXI — **20/20**
+
+`https://github.com/Mig0501/Meditrack` · 7 commits · último 2026-07-24 00:47
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (15 bloques). |
+| **C3 · Pruebas** | **5** | 8 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (22 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 7/7 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 15. MILTON ARIEL CUEVA GUAMINGO — **20/20**
+
+`https://github.com/MiltonCuevaGuamingo/meditrack-servicio-reactivo` · 9 commits · último 2026-07-23 21:26
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (10 bloques). |
+| **C3 · Pruebas** | **5** | 7 pruebas: modelo con `assertNotSame`×3 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (21 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 9/9 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 16. STEVEN GERMAN CALUNA ROJAS — **20/20**
+
+`—` · 9 commits · último 2026-07-24 14:03
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×3, `map`×1, `defaultIfEmpty`×2, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (7 bloques). |
+| **C3 · Pruebas** | **5** | 4 pruebas: modelo con `assertNotSame`×1 y los tres casos reactivos (`expectNextCount`×2, `defaultIfEmpty`, error×1), con patrón AAA (12 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 8/9 commits semánticos. |
+| | **20/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 17. ALEX JAVIER CANCHIGNIA VASCO — **18/20**
+
+`https://github.com/161595Javier/MediTrack` · 11 commits · último 2026-07-23 23:25
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (8 bloques). |
+| **C3 · Pruebas** | **5** | 7 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (21 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 7/11 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 18. ANTHONY SAMIR LEON JATIVA — **18/20**
+
+`https://github.com/Anthony13S/meditrack` · 6 commits · último 2026-07-24 19:40
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (12 bloques). |
+| **C3 · Pruebas** | **5** | 7 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (21 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero solo 3 ramas `feature/` de 4, 4/6 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 19. CAMILA JOSE MALDONADO REINA — **18/20**
+
+`https://github.com/Camila-3M/meditrack-appointments.git` · 9 commits · último 2026-07-24 20:34
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (20 bloques). |
+| **C3 · Pruebas** | **5** | 9 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (27 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 5/9 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 20. CARLOS VICENTE MENESES MORALES — **18/20**
+
+`https://github.com/Carlos-Meneses1/MediTrack` · 12 commits · último 2026-07-23 21:32
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (8 bloques). |
+| **C3 · Pruebas** | **5** | 8 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (21 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 7/12 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 21. CATERINE ROCIO MUZO SAMUEZA — **18/20**
+
+`https://github.com/CatyMuzo-2025/MediTrack.git` · 9 commits · último 2026-07-24 15:18
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (8 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (15 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero solo 0 ramas `feature/` de 4. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 22. DALINDA ANABEL MOLINA FIGUEROA — **18/20**
+
+`https://github.com/damolinadfdjaif22/reactive-medical-appointments` · 10 commits · último 2026-07-24 16:30
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (4 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×3 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (12 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 6/10 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 23. DANIEL ENRIQUE CUNEZ PAGUAY — **18/20**
+
+`—` · 10 commits · último 2026-07-23 22:11
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (16 bloques). |
+| **C3 · Pruebas** | **3** | 5 pruebas con `StepVerifier`×4, pero sin patrón AAA explícito. |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 8/10 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 24. DAVID JOEL SARAGURO RENDON — **18/20**
+
+`https://github.com/DJ-Saraguro/meditrack.git` · 7 commits · último 2026-07-24 22:04
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (6 bloques). |
+| **C3 · Pruebas** | **5** | 4 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (12 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero `main` no contiene el trabajo completo. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 25. DAVID LEANDRO CORREA BELTRAN — **18/20**
+
+`https://github.com/dekoov/MediTrack` · 5 commits · último 2026-07-24 15:44
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (6 bloques). |
+| **C3 · Pruebas** | **3** | 5 pruebas con `StepVerifier`×4, pero sin patrón AAA explícito. |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 5/5 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 26. FRANCIS LEONELA PEREZ MORENO — **18/20**
+
+`https://github.com/FrancisP10/PerezFrancis_Prueba2P_MediTrack` · 8 commits · último 2026-07-24 20:08
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (19 bloques). |
+| **C3 · Pruebas** | **5** | 8 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (24 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 5/8 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 27. HUGO EDUARDO MONTACHANA SIZA — **18/20**
+
+`` · 22 commits · último 2026-07-24 02:02
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (12 bloques). |
+| **C3 · Pruebas** | **5** | 7 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (19 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 15/22 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 28. JENNIFER NATHALY LOOR MECIAS — **18/20**
+
+`https://github.com/nathalyloor13/Prueba_Practica` · 9 commits · último 2026-07-24 15:34
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (5 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (15 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero solo 0 ramas `feature/` de 4. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 29. JONATHAN MIGUEL MORETA GUAMAN — **18/20**
+
+`https://github.com/JonathanMMG/MediTrack` · 9 commits · último 2026-07-24 12:07
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (16 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (14 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 6/9 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 30. JUAN DIEGO ALBARRACIN HIDALGO — **18/20**
+
+`https://github.com/Jota2105/Examen-Practico-2P---MediTrack.git` · 12 commits · último 2026-07-24 04:05
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (8 bloques). |
+| **C3 · Pruebas** | **5** | 8 pruebas: modelo con `assertNotSame`×3 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (24 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 6/12 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 31. LILIANA ELIZABETH LESANO TIPANTUNA — **18/20**
+
+`—` · 7 commits · último 2026-07-23 22:22
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (6 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×1 y los tres casos reactivos (`expectNextCount`×2, `defaultIfEmpty`, error×1), con patrón AAA (10 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero solo 3 ramas `feature/` de 4. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 32. MARIBEL JACKELINE AMAGUANA REINOSO — **18/20**
+
+`—` · 5 commits · último 2026-07-23 23:12
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (19 bloques). |
+| **C3 · Pruebas** | **3** | 3 pruebas con `StepVerifier`×4, pero sin `assertNotSame` (la copia defensiva no se prueba), sin `expectNextCount`, sin patrón AAA explícito. |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 5/5 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 33. SAMANTHA SOLEDAD NOVILLO BETANCOURT — **18/20**
+
+`https://github.com/SamanthaNovillo/meditrack-espe-samantha` · 7 commits · último 2026-07-24 21:27
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **3** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, pero **sin un solo comentario** que justifique los operadores — el enunciado lo exige de forma expresa. |
+| **C3 · Pruebas** | **5** | 4 pruebas: modelo con `assertNotSame`×1 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (9 marcas). |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 7/7 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 34. TIFFANI NATHALIA TORRES DIAZ — **18/20**
+
+`https://github.com/Tiffani-2003/meditrack.git` · 11 commits · último 2026-07-24 01:50
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (6 bloques). |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (15 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero solo 3 ramas `feature/` de 4, **sin rama `main`**: el trabajo quedó en ramas de feature, 7/11 commits semánticos. |
+| | **18/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 35. ANA ALEJANDRA ROSERO CHILUISA — **16/20**
+
+`https://github.com/Aleandra6/meditrack.git` · 6 commits · último 2026-07-23 23:30
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **3** | Sin setters y campos `final`, pero la clase no está declarada `final`. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (11 bloques). |
+| **C3 · Pruebas** | **3** | 7 pruebas con `StepVerifier`×5, pero sin `expectNextCount`. |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 6/6 commits semánticos. |
+| | **16/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 36. DARWIN PATRICIO GANAN LUGMANA — **16/20**
+
+`—` · 11 commits · último 2026-07-24 00:06
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (8 bloques). |
+| **C3 · Pruebas** | **3** | 2 pruebas con `StepVerifier`×2, pero sin prueba de error en `findById`. |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero `main` no contiene el trabajo completo. |
+| | **16/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 37. JERSON JOEL CALDERON LLUMIQUINGA — **16/20**
+
+`https://github.com/sweetinmortal/reactive-appointment-service` · 6 commits · último 2026-07-24 11:00
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **3** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, pero **sin un solo comentario** que justifique los operadores — el enunciado lo exige de forma expresa. |
+| **C3 · Pruebas** | **3** | 5 pruebas con `StepVerifier`×4, pero sin patrón AAA explícito. |
+| **C4 · API, Git, evidencias** | **5** | Endpoints `Flux`/`Mono` correctos, 4 ramas `feature/`, `main` integrada y 6/6 commits semánticos. |
+| | **16/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 38. MARTHA PATRICIA LAPUERTA QUINATOA — **16/20**
+
+`https://github.com/Patty-12/ExamenP2` · 14 commits · último 2026-07-23 21:23
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **3** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, pero **sin un solo comentario** que justifique los operadores — el enunciado lo exige de forma expresa. |
+| **C3 · Pruebas** | **5** | 7 pruebas: modelo con `assertNotSame`×3 y los tres casos reactivos (`expectNextCount`×1, `defaultIfEmpty`, error×1), con patrón AAA (21 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 9/14 commits semánticos. |
+| | **16/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 39. MILENA MICHELL IBARRA DIAZ — **16/20**
+
+`https://github.com/Michell0212/MediTrack-` · 10 commits · último 2026-07-23 21:20
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **3** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, pero **sin un solo comentario** que justifique los operadores — el enunciado lo exige de forma expresa. |
+| **C3 · Pruebas** | **5** | 5 pruebas: modelo con `assertNotSame`×2 y los tres casos reactivos (`expectNextCount`×2, `defaultIfEmpty`, error×1), con patrón AAA (1 marcas). |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 6/10 commits semánticos. |
+| | **16/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 40. VERONICA JANETH YAMPUEZAN BURBANO — **16/20**
+
+`https://github.com/vjyampuezan/YAMPUEZAN_VERONICA_EX_2P.git` · 8 commits · último 2026-07-24 01:04
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **5** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, y cada operador justificado con comentarios (7 bloques). |
+| **C3 · Pruebas** | **3** | 2 pruebas con `StepVerifier`×2, pero sin prueba de error en `findById`. |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 5/8 commits semánticos. |
+| | **16/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 41. JAVIER NEICER BRAVO MACIAS — **14/20**
+
+`https://github.com/JavierBravo31/Javier_Bravo_ExamenPractico_P2.git` · 7 commits · último 2026-07-23 23:22
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **3** | `filter`×1, `map`×0, `defaultIfEmpty`×0, `switchIfEmpty`×1, sin `block()`, pero **sin un solo comentario** que justifique los operadores — el enunciado lo exige de forma expresa. |
+| **C3 · Pruebas** | **3** | 5 pruebas con `StepVerifier`×4, pero sin prueba de error en `findById`. |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero solo 1 ramas `feature/` de 4. |
+| | **14/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 42. JOHN ANDERSON AUCANZHALA CRIOLLO — **14/20**
+
+`https://github.com/JohnAucanzhala/prueba-parcial-2` · 8 commits · último 2026-07-23 21:15
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **3** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, pero **sin un solo comentario** que justifique los operadores — el enunciado lo exige de forma expresa. |
+| **C3 · Pruebas** | **3** | 8 pruebas con `StepVerifier`×5, pero sin patrón AAA explícito. |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero `main` no contiene el trabajo completo. |
+| | **14/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 43. KEILA ESTEFANIA GALEANO ALVAREZ — **14/20**
+
+`https://github.com/keycode0/Ex2_Prog_Av_KeilaGaleano.git` · 9 commits · último 2026-07-23 22:12
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **3** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, pero **sin un solo comentario** que justifique los operadores — el enunciado lo exige de forma expresa. |
+| **C3 · Pruebas** | **3** | 5 pruebas con `StepVerifier`×3, pero sin patrón AAA explícito. |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 2/9 commits semánticos. |
+| | **14/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 44. PABLO LEONARDO DEFAZ AREQUIPA — **14/20**
+
+`https://github.com/pldefaz/meditrack.git` · 10 commits · último 2026-07-24 00:03
+
+| Criterio | Pts | Evidencia |
+|---|:--:|---|
+| **C1 · Modelo inmutable** | **5** | Clase `final`, sin setters, copia defensiva en constructor y getter, getter de solo lectura. |
+| **C2 · Flujo reactivo** | **3** | `filter`×2, `map`×1, `defaultIfEmpty`×1, `switchIfEmpty`×1, sin `block()`, pero **sin un solo comentario** que justifique los operadores — el enunciado lo exige de forma expresa. |
+| **C3 · Pruebas** | **3** | 8 pruebas con `StepVerifier`×5, pero sin patrón AAA explícito. |
+| **C4 · API, Git, evidencias** | **3** | Endpoints correctos, pero 6/10 commits semánticos. |
+| | **14/20** | Penalización por fecha: **0** (último commit dentro del plazo) |
+
+### 45. ELSA JANNETH PILATAXI MALQUIN — **4/20**
+
+| C1 | C2 | C3 | C4 |
+|:--:|:--:|:--:|:--:|
+| 1 | 1 | 1 | 1 |
+
+🚨 **NO entrego repositorio de GitHub: solo enlace a Google Drive. PDF de 2 paginas sin codigo, sin mvn test y sin curl. REQUIERE REVISION DOCENTE del enlace de Drive**
 
 ---
 
-## 🏅 Los dos 10.0
+## 🔍 Hallazgos que solo aparecen al abrir los repositorios
 
-**HUGO MONTACHANA** — Ejes 1 y 3, con código, seis referencias oficiales y dos preguntas de debate planteadas al foro. Pero lo que lo separa son sus **cuatro correcciones técnicas** a compañeros:
-1. *"cuando se indica que el hilo «queda libre», considero más exacto decir que **no permanece bloqueado** esperando la respuesta y vuelve a estar disponible"*.
-2. Demuestra **con código** que `flatMap` no genera concurrencia por sí solo: con publishers síncronos el orden se conserva; hace falta `delayElement` para que se intercale.
-3. Corrige *"todos los Mono y Flux son perezosos"* → distingue publishers fríos de calientes.
-4. Distingue **aplazar la emisión de aplazar la creación**: `Mono.just(service.buscarSincrono(...))` ejecuta ya; `Mono.defer(...)` no.
+Estos casos **no se ven en el PDF**: exigen mirar el árbol de Git.
 
-*(Contraste con el foro de JUnit: allí sus aportes iniciales eran PDF adjuntos no consultables. Aquí escribió todo en el mensaje.)*
+**TIFFANI TORRES — no tiene rama `main`.** Sus únicas ramas son `feature/modelo`, `feature/servicio-reactivo` y `feature/api-rest`. El trabajo completo (con pruebas) está en `feature/api-rest`; nunca se integró nada. El cierre pedía explícitamente *«Integra cada rama a `main` mediante merge o Pull Request»*.
 
-**HARVEY FONSECA** — **El único que trabajó el Eje 7 (validaciones)**, junto con los Ejes 4 y 6. Código abundante y correcto: `@RestControllerAdvice`, Bean Validation sobre `record`, `@Valid @RequestBody Mono<T>`, `WebExchangeBindException`. Sus réplicas bajan al mecanismo real: explica la **multiplexación por socket y el selector del sistema operativo** en Netty, y aporta el límite de concurrencia interna de `flatMap` (**256, `Queues.SMALL_BUFFER_SIZE`**) con el cálculo de tiempos de `flatMapSequential` frente a `concatMap` (200 ms vs. 600 ms).
+**DARWIN GANÁN, DAVID SARAGURO y JOHN AUCANZHALA — `main` incompleta.** Sus ramas `feature/pruebas` contienen más archivos que `main`: el merge final no llegó a subirse.
 
----
+**KATHERINE VARGAS — el clon engaña.** Al clonar, el árbol de trabajo no queda en `main`; una lectura superficial sugiere que faltan servicio, controlador y pruebas. Verificando con `git ls-tree origin/main` aparecen los 7 archivos completos. **Su trabajo está bien y su nota es 20/20.**
 
-## 🔍 Observaciones destacadas
+**CATERINE MUZO y JENNIFER LOOR — sin ramas de actividad.** Todo el trabajo está en `main` (9 commits Caterine, 9 Jennifer), pero sin las cuatro ramas `feature/` que pedía cada actividad.
 
-**La mejor corrección del foro** — **Edison Chiluiza** desmonta una atribución errónea de un compañero: *"atribuir la ventaja de Netty a «eliminar el costo de context switching» no es del todo preciso: un hilo bloqueado esperando I/O pasa a estado WAITING y el sistema operativo no lo sigue conmutando. El costo real es otro: cada hilo reserva ~1 MB de pila."* Es correcto y nadie más lo señala. *(El compañero corregido es David Saraguro, que efectivamente escribió esa atribución.)*
+**JAVIER BRAVO — el flujo principal no filtra.** Su `getAllAppointments()` es `Flux.fromIterable(appointments)` sin `filter`, `map` ni `defaultIfEmpty`: devuelve las cinco citas, incluidas las inválidas. La regla de negocio no se aplica. Solo `getAppointmentById` encadena operadores. Además tiene 2 ramas de 5.
 
-**La aportación más original** — **Caterine Muzo** introduce los **virtual threads de Project Loom (Java 21, Spring Boot 3.2)** como alternativa que obtiene escalabilidad similar sin reescribir a reactivo, y abre el debate sobre cuándo se justifica la complejidad de la cadena reactiva. También advierte que `onErrorContinue()` está **desaconsejado por el propio equipo de Reactor** por ser un operador especialista.
+**ANA ROSERO — a un `final` del máximo.** Copia defensiva en constructor y getter, ambas con `Collections.unmodifiableList(new ArrayList<>(...))`, comentadas. Lo único que falta es declarar `public final class Appointment`.
 
-**La reformulación más fina** — **Caterine** corrige a Angie sobre `Mono.error` vs `throw`: *"la regla no es «nunca uses throw», sino «usa Mono.error en cualquier contexto donde Reactor no controle directamente la ejecución del código que puede fallar»"* — porque dentro de `map`/`filter` Reactor sí captura la excepción y la convierte en `onError`.
+**MARIBEL AMAGUAÑA — falso positivo descartado.** Un detector automático marca dos `block()` en su código; al revisarlos, ambos están **dentro de comentarios** que explican por qué NO se usa `block()`. Su código no bloquea.
 
-**Dos herramientas que nadie más menciona** — **Carlos Guanoluisa** y **Jonathan Moreta** aportan **BlockHound**, que intercepta en tiempo de ejecución cualquier llamada bloqueante sobre un hilo marcado como no bloqueante.
-
-**El hallazgo de diseño** — **Daniel Chávez** detecta una **condición de carrera** en la validación de correo propuesta por una compañera (dos peticiones simultáneas encuentran el correo libre y ambas registran) y propone respaldarla con una restricción `UNIQUE` en base de datos.
+**Cuatro repositorios usan `master` en vez de `main`** (Ana Rosero, Daniel Cuñez, Keila Galeano, Maribel Amaguaña). No lo penalicé: el trabajo está integrado y es una diferencia de convención de Git, no de estrategia de ramas.
 
 ---
 
-## 📉 Los casos bajos y su causa
+## 📌 El patrón que más puntos costó
 
-**Réplicas de elogio sin contenido técnico (3 casos)** — Es la causa dominante de las notas bajas, no la falta de conocimiento:
+**19 estudiantes perdieron el Nivel Alto en C2 por no comentar los operadores.** Su cadena reactiva es correcta —`filter`, `map`, `defaultIfEmpty`, `switchIfEmpty(Mono.error(...))`, sin `block()`— pero el archivo de servicio no tiene **una sola línea de comentario**. El enunciado lo pedía de forma expresa y la rúbrica lo incluye en el descriptor de Nivel Alto:
 
-- **Fernando Sáenz (6.5)** — su aporte inicial es de los más completos del foro (dos ejes, las cuatro preguntas detonantes, `@RepeatedTest`, buen manejo de Reactive Streams). Pero sus dos réplicas son *"Excelente aporte"*, *"da justo en el blanco"*, *"Coincido totalmente"*, *"lo explicaste clarísimo"*. **Perdió 2.5 puntos por no replicar con contenido.**
-- **Jennifer Loor (6.5)** — mismo patrón: réplicas de un solo párrafo valorando el trabajo ajeno (*"cierra de forma impecable"*, *"El ejemplo de la cafetería es excelente"*). Además su ejemplo "correcto" del Eje 1 usa `.subscribe(...)` dentro de un servicio, que es justo lo que Ana Rosero le corrige.
-- **Daniel Cuñez (6.0)** — sus dos réplicas son reseñas: *"demuestra un dominio avanzado"*, *"estructura lógica perfecta, redacción fluida, terminología precisa y un tono profesional listo para su presentación"*. Evalúan al compañero en vez de debatir con él.
+> 💬 *«Comenta en el código por qué usaste cada operador. Esa justificación se califica.»*
 
-**Réplica duplicada (2 casos)** — **Angie Alvarado** y **Juan Quinteros** publicaron dos réplicas prácticamente idénticas entre sí, dirigidas a personas distintas: mismos puntos, mismos ejemplos, misma bibliografía. Cuenta como una sola aportación.
+Casos verificados con cero líneas de comentario en `AppointmentService.java`: Martha Lapuerta (112 líneas de código), John Aucanzhala (45), Milena Ibarra (44), Jerson Calderón (42), Samantha Novillo (31), Pablo Defaz, Keila Galeano.
 
-**Solo una réplica (2 casos)** — **Alex Canchignia** y **Jonathan Moreta** publicaron dos mensajes en total. El de Jonathan es breve pero de calidad (aporta BlockHound y el matiz de que con `map` el Mono interno **nunca se suscribe**, así que la consulta ni se ejecuta).
-
-**Aporte sin código ni referencias (4 casos)** — Klever Armijos, Javier Bravo, Steven Caluña y Milena Ibarra quedan en Profundidad 2.0. Steven, además, copió las viñetas del enunciado como encabezados y respondió debajo.
+**El segundo patrón son las ramas.** 18 estudiantes quedaron en C4=3 casi siempre por lo mismo: menos de cuatro ramas `feature/`, o `main` sin el merge final.
 
 ---
 
-## 🌐 Problemas de forma detectados
+## ⚠️ Caso que requiere tu decisión
 
-**Traducción automática sin revisar (2 casos)** — **Angie Alvarado** y **Alex Canchignia** presentan terminología traducida que no corresponde a Java: *"subproceso"* por hilo, *"editor"* por Publisher, *"se registra()"* por subscribe, *"canalización"* por pipeline, *"millas de otras peticiones"*, *"epollo"* por epoll, *"Suscríbete a los publicadores internos"*. El contenido técnico de fondo es correcto; la exposición no.
+**ELSA PILATAXI (4/20)** — Su PDF tiene **dos páginas**: una portada y un enlace de Google Drive. **No entregó repositorio de GitHub**, que es el primer entregable obligatorio, ni capturas de `mvn test` ni de `curl`. No puedo verificar nada de su trabajo.
 
-**Material pegado del otro foro (2 casos)**
-- **John Aucanzhala** cierra un aporte impecable sobre reactivo con **dos referencias sobre JUnit 5** (Certidevs, Paradigma Digital) — pegadas del foro de testing.
-- **Keila Galeano** abre su mensaje con *"Me permito realizar mi aporte al Foro con el tema: **Fundamentos de las Pruebas Unitarias con JUnit** y Verificación de Flujos Reactivos"* — el título del otro foro.
-
-**Referencias que no corresponden al tema (1 caso)** — **Verónica Yampuezan** cita *Effective Java*, *Refactoring* y *Head First Design Patterns*: ninguna trata programación reactiva.
+La nota de 4/20 refleja lo que es verificable, que es nada. **Si el enlace de Drive contiene el proyecto, corresponde revisarlo manualmente y recalificar.** No accedí a él.
 
 ---
 
-## 📌 Recomendaciones para el próximo foro
+## 📈 Lectura del conjunto
 
-1. **El Eje 5 (`WebClient`) quedó sin trabajar y el 7 casi.** Conviene asignar ejes por sorteo o por lista: 25 de 43 fueron al Eje 1 y 16 al Eje 3.
-2. **Exigir que las réplicas señalen algo concreto.** Los tres casos de nota baja tienen buen aporte inicial y pierden 2.5 puntos por replicar con elogios. Pedir explícitamente *"una corrección, una mejora o un caso límite"* en el enunciado, como hace el foro de JUnit.
-3. **Prohibir la réplica duplicada.** Dos alumnos pegaron el mismo texto a dos compañeros distintos.
-4. **El criterio Enfoque no discriminó**: los 43 obtuvieron 2.0, igual que en el foro de JUnit. Como criterio ya no separa a nadie; conviene replantearlo o reponderar sus 2 puntos.
-5. **Guardar la página con anidamiento** (vista "Mostrar respuestas anidadas") para poder auditar a cuántos compañeros distintos replicó cada alumno.
+El grupo domina la parte técnica: **44 de 45 tienen el modelo inmutable con copias defensivas en constructor y getter**, y **ninguno usa `block()`** en el código de producción. La regla de negocio (`costUsd > 0` y `notifyEmails` no vacía) está bien implementada en todos los repositorios revisados.
 
----
+Lo que separó las notas no fue el conocimiento reactivo sino **la disciplina del enunciado**: comentar los operadores y usar una rama por actividad. Ambas cosas están escritas en la consigna y en la rúbrica.
 
-*Lectura íntegra de los 43 expedientes (386 000 caracteres). Verificaciones automáticas aplicadas al 100 % de los 128 mensajes.*
+**Sobre la fecha:** los 306 commits están dentro del plazo. Ningún estudiante recibe la penalización de −4 puntos.
