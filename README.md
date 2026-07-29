@@ -1,9 +1,282 @@
+[FORO-junit-calificaciones-REVISADO.md](https://github.com/user-attachments/files/30489637/FORO-junit-calificaciones-REVISADO.md)
 [FORO-junit-detalle-por-criterio.md](https://github.com/user-attachments/files/30489576/FORO-junit-detalle-por-criterio.md)
 # 📑 Detalle por criterio — Foro «Fundamentos técnicos del testing»
 
 **Complemento de** `FORO-junit-calificaciones-REVISADO.md` · Discusión `d=95764` · 44 estudiantes · 128 mensajes
 
-Este documento justifica, estudiante por estudiante, **por qué cada criterio recibió el puntaje que recibió**, anclando cada decisión en el descriptor de la rúbrica y citando la evidencia del foro.
+Este documento ju# 📋 Calificación del Foro — Fundamentos técnicos del testing (JUnit)
+
+**Asignatura:** Programación Avanzada · **NRC:** 30405
+**Foro:** *Fundamentos de las Pruebas Unitarias con JUnit y Verificación de Flujos Reactivos*
+**Discusión Moodle:** `d=95764` · **Mensajes:** 129 (1 del docente + **128 de estudiantes**) · **Estudiantes:** 44
+**Ventana de participación:** 23/07/2026 18:02 → 25/07/2026 22:16
+**Fuente:** `tsconfig.html` (página guardada de Moodle) — *ver Advertencia 1*
+
+> **Este documento sustituye a `FORO-junit-calificaciones.md`.** Es una revisión independiente sobre los mensajes crudos, no una relectura del informe anterior. Once notas cambian y se detalla el porqué de cada una.
+
+---
+
+## ⚠️ Advertencias sobre las fuentes
+
+### Advertencia 1 — El archivo está mal nombrado
+
+| Archivo | Discusión | Foro real | Posts |
+|---|---|---|---|
+| `202650_30405_ Fundamentos técnicos _ Aula.html` | `d=95763` | **Programación reactiva** ("microservicio reactivo") | 117 |
+| `tsconfig.html` | **`d=95764`** | **Fundamentos técnicos del testing** ← *este foro* | **129** |
+
+Los dos foros de Moodle se llaman casi igual y el del testing quedó guardado con el nombre de un archivo de configuración de TypeScript. **Recomendación: renombrar `tsconfig.html` → `FORO-junit-Aula-d95764.html`.**
+
+### Advertencia 2 — Vista plana, sin anidamiento
+
+La página se guardó en vista plana: `data-region="replies-container"` está vacío en todos los posts y no hay ningún marcador `En respuesta a`. **No es posible verificar desde el archivo a cuántos compañeros distintos replicó cada alumno** cuando no nombra a su interlocutor. En esos casos se evaluó el *contenido* de las réplicas sin penalizar el conteo.
+
+### Advertencia 3 — Un aporte inicial no está en el archivo
+
+**Hugo Montachana** entregó sus dos aportes iniciales como **PDF adjuntos** que la página guardada no incluye. Su Profundidad queda **pendiente** hasta abrirlos. Ver ficha individual.
+
+---
+
+## ⚖️ Criterio de corrección
+
+Rúbrica oficial: **Profundidad 4 · Réplicas 4 · Enfoque 2 = 10 puntos.**
+
+**Profundidad (4)**
+- **4.0** — ≥2 ejes desarrollados, sin errores técnicos, con una distinción propia que no está en el enunciado, código correcto **y** documentación citada.
+- **3.5** — lo anterior con una de las cuatro condiciones incompleta.
+- **3.0** — correcto y bien explicado, pero sin aporte propio; o **cualquier error técnico** en el aporte inicial; o sin fragmento de test (el foro lo pedía explícitamente).
+- **2.5** — sin código **y** sin referencias.
+- **2.0** — definiciones parafraseadas del enunciado.
+- **1.0–1.5** — confunde igualdad/identidad o unitaria/integración (indicación expresa de la rúbrica), o el aporte no es material propio depurado.
+
+**Réplicas (4)**
+- **4.0** — las **dos** réplicas contienen corrección, mejora concreta o caso límite.
+- **3.0–3.5** — una crítica sustantiva + una confirmatoria.
+- **2.0** — dos confirmatorias ("coincido", "excelente aporte", reformular lo ya dicho).
+- **1.5** — elogio sin contenido técnico.
+- **1.0** — menos de dos réplicas.
+- Una réplica que **introduce un error** no cuenta como crítica constructiva.
+
+**Enfoque (2)** — 2.0 conceptual puro · 1.5 mezcla concepto con su proyecto/tarea · 1.0 reporta avance.
+
+---
+
+## 🔬 Verificaciones automáticas sobre los 128 mensajes
+
+### 1. Coincidencia textual entre estudiantes
+8-gramas, índice de Jaccard sobre el conjunto menor, texto completo de cada alumno:
+
+```
+  4.6 %   Caterine Muzo        ~ Steven Caluña          ← par más alto del foro
+  4.4 %   Fernando Sáenz       ~ Carlos Guanoluisa
+  3.4 %   Fernando Sáenz       ~ Angie Alvarado
+  3.3 %   Milena Ibarra        ~ Pablo Defaz
+  2.9 %   Bruno Tobar          ~ Francis Pérez
+```
+
+**Ningún par supera el 5 %.** El resto está por debajo del 3 %, atribuible al vocabulario técnico compartido.
+
+> **Corrección al informe anterior:** afirmaba *"Pablo Defaz ↔ Milena Ibarra, 18 %"*. Esa cifra **no es reproducible**; el valor real es **3.3 %**. Lo que sí existe es **un solo párrafo** reutilizado (ver ficha de Pablo Defaz). La nota de Pablo se corrige en consecuencia.
+
+### 2. Fragmento de código de prueba en el aporte inicial
+
+| Situación | Alumnos |
+|---|---|
+| **Sin ningún código** | Javier Bravo, Keila Galeano, Klever Armijos, Liliana Lesano, Milena Ibarra, Steven Caluña |
+| **Con código, pero en Python/pytest** (foro de JUnit) | **Pablo Defaz** |
+| **Código presumiblemente en adjunto no consultado** | **Hugo Montachana** |
+
+> **Corrección al informe anterior:** listaba los 8 juntos como "sin código". Pablo **sí** entregó tests (`def test_sumar(): assert sumar(2, 3) == 5`), solo que en el ecosistema equivocado. Es un defecto distinto y menos grave.
+
+### 3. Referencias en el aporte inicial
+**23 de 44** no citan ninguna fuente en su primer mensaje.
+
+### 4. Ejes trabajados
+
+| Combinación declarada | Alumnos | | Eje | Menciones |
+|---|:--:|---|:--:|:--:|
+| no declara número de eje | 14 | | Eje 3 — Aserciones | 23 |
+| **Ejes 3 y 5** | **13** | | Eje 5 — StepVerifier | 19 |
+| Ejes 1 y 3 | 5 | | Eje 1 — Qué es una prueba unitaria | 12 |
+| Ejes 1 y 2 | 2 | | Eje 2 — Patrón AAA | 5 |
+| otras | 10 | | **Eje 4 — Inmutabilidad** | **2** |
+| | | | **Eje 6 — Testeabilidad/cobertura** | **1** |
+
+> **Corrección al informe anterior:** afirmaba *"30 de 44 eligieron la misma pareja (3 y 5)"*. El conteo real de declaraciones explícitas es **13**. La conclusión de fondo sí se sostiene: **los Ejes 4 y 6 quedaron prácticamente sin trabajar** — dato relevante para rediseñar el próximo foro.
+
+### 5. Error técnico compartido: «`StepVerifier.create()` ya se suscribe»
+
+Referencia correcta: `create()` construye el guion de expectativas; **la suscripción ocurre en el método terminal** (`verify()` / `verifyComplete()` / `verifyError()`).
+
+| Veredicto | Alumnos |
+|---|---|
+| **Error confirmado** | Camila Maldonado · Carlos Guanoluisa · Maribel Amaguaña |
+| **Contradicción interna** (afirma ambas cosas) | Fernando Sáenz |
+| **Formulación ambigua** | Ana Rosero |
+| **Correcto y explícito** | Caterine Muzo · Carlos Meneses · Jonathan Moreta · Dennis Andrade · Edison Chiluiza · Hugo Montachana · José Hugo Grande · **Darwin Ganán** · **Verónica Yampuezan** |
+
+> **Correcciones al informe anterior:** clasificaba a Ana Rosero como correcta (es ambigua) y omitía a Darwin Ganán y Verónica Yampuezan de la lista de aciertos.
+
+**Dato destacable:** dos alumnos **corrigieron este error a un compañero, citando la documentación** — Edison Chiluiza y Caterine Muzo. Son las dos mejores réplicas del foro.
+
+### 6. Segundo error técnico no detectado antes
+**Maribel Amaguaña:** *"Cuando un Flux o Mono incluye retardos de tiempo (delayElements o interval), usar `StepVerifier.create(...)` **bloquearía la ejecución**."* — `create()` no bloquea; el problema es la espera en tiempo real, que se resuelve con `withVirtualTime` (que ella misma recomienda a continuación).
+
+### 7. 🚨 Plantilla de IA sin depurar
+**Katherine Vargas** pegó en su aporte inicial, después de la conclusión, el andamiaje del asistente que usó:
+
+> *"**Modelos para las dos réplicas** — Debes adaptarlas a lo que realmente escriban tus compañeros. **Réplica 1: sobre copias defensivas** […] **Réplica 2: sobre StepVerifier** […]"*
+
+Las instrucciones dirigidas a ella quedaron visibles en el foro. Sus réplicas reales (mensajes 2 y 3, dirigidas a Liliana y a Carlos) **sí son propias y distintas de esas plantillas**, por lo que el criterio Réplicas no se ve afectado. **La decisión sobre integridad académica corresponde al docente**; aquí solo se ajusta Profundidad por tratarse de material no revisado antes de publicar.
+
+---
+
+## 📊 Calificaciones
+
+| # | Estudiante | Msj | Prof. /4 | Rép. /4 | Enf. /2 | **Nota /10** | Moodle /20 | Δ |
+|---|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 1 | BRUNO ALEJANDRO TOBAR IGUASNIA | 3 | 4.0 | 4.0 | 2.0 | **10.0** | 20 | = |
+| 2 | CATERINE ROCIO MUZO SAMUEZA | 3 | 4.0 | 4.0 | 2.0 | **10.0** | 20 | = |
+| 3 | JOHN ANDERSON AUCANZHALA CRIOLLO | 3 | 4.0 | 4.0 | 2.0 | **10.0** | 20 | **+0.5** |
+| 4 | CARLOS VICENTE MENESES MORALES | 3 | 3.5 | 4.0 | 2.0 | **9.5** | 19 | = |
+| 5 | DAVID LEANDRO CORREA BELTRAN | 3 | 3.5 | 4.0 | 2.0 | **9.5** | 19 | **+0.5** |
+| 6 | HARVEY JOEL FONSECA ESCOBAR | 3 | 3.5 | 4.0 | 2.0 | **9.5** | 19 | **+0.5** |
+| 7 | JUAN DIEGO ALBARRACIN HIDALGO | 3 | 3.5 | 4.0 | 2.0 | **9.5** | 19 | = |
+| 8 | MIGUEL ANGEL MOROCHO PILATAXI | 3 | 3.5 | 4.0 | 2.0 | **9.5** | 19 | = |
+| 9 | TIFFANI NATHALIA TORRES DIAZ | 3 | 3.5 | 4.0 | 2.0 | **9.5** | 19 | = |
+| 10 | FRANCIS LEONELA PEREZ MORENO | 3 | 3.5 | 4.0 | 2.0 | **9.5** | 19 | **+1.0** |
+| 11 | ALEX JAVIER CANCHIGNIA VASCO | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 | = |
+| 12 | CARLOS ANDRES GUANOLUISA TORRES | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 | = |
+| 13 | DARWIN PATRICIO GANAN LUGMAÑA | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 | = |
+| 14 | DAVID JOEL SARAGURO RENDON | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 | = |
+| 15 | EDISON JAVIER CHILUIZA GUALPA | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 | = |
+| 16 | JOSE HUGO GRANDE VELASQUEZ | 2 | 3.5 | 3.5 | 2.0 | **9.0** | 18 | **+1.0** |
+| 17 | KEILA ESTEFANIA GALEANO ALVAREZ | 3 | 3.0 | 4.0 | 2.0 | **9.0** | 18 | = |
+| 18 | ANA ALEJANDRA ROSERO CHILUISA | 3 | 2.5 | 4.0 | 2.0 | **8.5** | 17 | **−0.5** |
+| 19 | ANGIE NICOLE ALVARADO ALCIVAR | 3 | 2.5 | 4.0 | 2.0 | **8.5** | 17 | = |
+| 20 | DANIEL ALFONSO CHAVEZ TAMAYO | 3 | 3.5 | 3.0 | 2.0 | **8.5** | 17 | = |
+| 21 | DENNIS ALEXANDER ANDRADE GUAMAN | 3 | 3.5 | 3.0 | 2.0 | **8.5** | 17 | **+0.5** |
+| 22 | MARIBEL JACKELINE AMAGUAÑA REINOSO | 3 | 2.5 | 4.0 | 2.0 | **8.5** | 17 | **−0.5** |
+| 23 | MARTHA PATRICIA LAPUERTA QUINATOA | 3 | 3.0 | 3.0 | 2.0 | **8.0** | 16 | = |
+| 24 | MILTON ARIEL CUEVA GUAMINGO | 3 | 2.5 | 3.5 | 2.0 | **8.0** | 16 | = |
+| 25 | SAMANTHA SOLEDAD NOVILLO BETANCOURT | 3 | 2.0 | 4.0 | 2.0 | **8.0** | 16 | = |
+| 26 | ANTHONY SAMIR LEON JATIVA | 3 | 3.0 | 2.5 | 2.0 | **7.5** | 15 | = |
+| 27 | JERSON JOEL CALDERON LLUMIQUINGA | 3 | 2.5 | 3.0 | 2.0 | **7.5** | 15 | = |
+| 28 | JUAN FERNANDO QUINTEROS SAGUMA | 3 | 3.5 | 2.0 | 2.0 | **7.5** | 15 | = |
+| 29 | KATHERINE ELIZABETH VARGAS MEDINA ⚠️ | 3 | 1.5 | 4.0 | 2.0 | **7.5** | 15 | **−1.0** |
+| 30 | VERONICA JANETH YAMPUEZAN BURBANO | 3 | 2.5 | 3.0 | 2.0 | **7.5** | 15 | = |
+| 31 | JAVIER NEICER BRAVO MACIAS | 3 | 2.5 | 2.5 | 2.0 | **7.0** | 14 | = |
+| 32 | KLEVER STALIN ARMIJOS HURTADO | 3 | 2.0 | 3.0 | 2.0 | **7.0** | 14 | = |
+| 33 | MILENA MICHELL IBARRA DIAZ | 3 | 3.0 | 2.0 | 2.0 | **7.0** | 14 | = |
+| 34 | DALINDA ANABEL MOLINA FIGUEROA | 3 | 2.5 | 2.0 | 2.0 | **6.5** | 13 | = |
+| 35 | DANIEL ENRIQUE CUÑEZ PAGUAY | 3 | 2.0 | 2.5 | 2.0 | **6.5** | 13 | = |
+| 36 | FABRICIO FERNANDO BAQUERO LOPEZ | 3 | 2.5 | 2.0 | 2.0 | **6.5** | 13 | = |
+| 37 | FERNANDO DANIEL SAENZ NOGALES | 3 | 3.0 | 1.5 | 2.0 | **6.5** | 13 | = |
+| 38 | JENNIFER NATHALY LOOR MECIAS | 3 | 2.5 | 2.0 | 2.0 | **6.5** | 13 | = |
+| 39 | JONATHAN MIGUEL MORETA GUAMAN | 1 | 3.5 | 1.0 | 2.0 | **6.5** | 13 | **+0.5** |
+| 40 | LILIANA ELIZABETH LESANO TIPANTUÑA | 3 | 2.5 | 2.0 | 2.0 | **6.5** | 13 | = |
+| 41 | STEVEN GERMAN CALUÑA ROJAS | 3 | 2.0 | 2.5 | 2.0 | **6.5** | 13 | = |
+| 42 | CAMILA JOSE MALDONADO REINA | 1 | 3.0 | 1.0 | 2.0 | **6.0** | 12 | = |
+| 43 | PABLO LEONARDO DEFAZ AREQUIPA | 3 | 2.0 | 1.5 | 2.0 | **5.5** | 11 | **+1.5** |
+| — | **HUGO EDUARDO MONTACHANA SIZA** | 4 | *pendiente* | 4.0 | 2.0 | **≥6.0** | — | 🔒 |
+
+**Promedio del curso (43 calificados): 8.09 / 10**
+**Distribución:** 10.0 → 3 · 9.5 → 7 · 9.0 → 7 · 8.5 → 5 · 8.0 → 3 · 7.5 → 5 · 7.0 → 3 · 6.5 → 8 · 6.0 → 1 · 5.5 → 1
+
+> **Nota:** la numeración de filas 17–43 se corre en uno tras la reubicación de Francis Pérez. El desglose criterio por criterio de los 44 está en `FORO-junit-detalle-por-criterio.md`.
+
+---
+
+## 📝 Fichas de los casos con cambio o con observación
+
+### 🔒 HUGO EDUARDO MONTACHANA SIZA — **pendiente**
+Sus mensajes 1 y 2 tienen **632 y 150 caracteres de cuerpo**: solo el saludo. El contenido está en dos adjuntos que la página guardada no incluye:
+- `Eje_3_Aserciones_elegir_la_correcta_Primera Intervencion.pdf`
+- `Eje_4_Probar_inmutabilidad_y_efectos_secundarios_ Segunda Intervencion.pdf`
+
+**Réplicas 4.0 confirmadas** y están entre las mejores del foro: corrige a un compañero que su clase **no** es inmutable porque el getter devuelve la lista interna, propone `List.copyOf()`, añade `assertThrows(UnsupportedOperationException.class, ...)`, mejora el nombre del método y aporta `@DisplayName`. También enuncia correctamente el comportamiento de `StepVerifier.create()`.
+
+**Acción requerida:** abrir los dos PDF en Moodle y asignar Profundidad. Nota mínima asegurada **6.0/10**.
+
+### ⬆️ PABLO LEONARDO DEFAZ AREQUIPA — 4.0 → **5.5** (+1.5)
+**Motivo principal: la acusación de plagio del informe anterior no se sostiene.** La coincidencia global con Milena Ibarra es **3.3 %**, no 18 %. Lo real es **un párrafo** reutilizado en su tercera intervención (Milena publicó a las 18:25, Pablo a las 22:16 del 25/07):
+
+> **Milena:** *"…ayuda a **entender** que no basta con verificar que dos objetos tengan el mismo contenido, sino que en algunos casos también es necesario comprobar que no compartan la misma referencia."*
+> **Pablo:** *"…ayuda a **comprender** que no basta con verificar que dos objetos tengan el mismo contenido, sino que en algunos casos también es necesario comprobar que no compartan la misma referencia **en memoria**."*
+
+**Profundidad 1.0 → 2.0.** El nivel Bajo de la rúbrica exige *"confunde igualdad vs. identidad o unidad vs. integración"* y **Pablo no confunde ninguna de las dos**: su distinción unitaria / integración / end-to-end es correcta, desarrolla dos ejes (1 y 2) y cita 4 referencias. Se mantiene en nivel Medio por superficialidad y porque **sus tests están en Python/pytest en un foro de JUnit**.
+
+**Réplicas 1.0 → 1.5.** Dos réplicas, ambas confirmatorias, una con el párrafo reutilizado.
+
+### ⬇️ KATHERINE ELIZABETH VARGAS MEDINA — 8.5 → **7.5** (−1.0) ⚠️
+**Profundidad 2.5 → 1.5.** Su aporte inicial termina con el andamiaje del asistente de IA sin depurar: *"Modelos para las dos réplicas — Debes adaptarlas a lo que realmente escriban tus compañeros"*, seguido de dos réplicas plantilla. Publicó sin revisar.
+
+Su contenido de los Ejes 3 y 5 es correcto y trae código propio, y **sus réplicas reales (mensajes 2 y 3) sí son suyas**, dirigidas a Liliana y a Carlos, distintas de las plantillas — por eso Réplicas se mantiene en 4.0.
+
+**La calificación de integridad académica es decisión del docente**; este ajuste responde únicamente a que el aporte no fue material revisado.
+
+### ⬆️ JOHN ANDERSON AUCANZHALA CRIOLLO — 9.5 → **10.0** (+0.5)
+**Profundidad 3.5 → 4.0.** Sus réplicas son las más densas técnicamente del foro y aportan cuatro distinciones que **no están en el enunciado**:
+1. Copia superficial vs. profunda: `new ArrayList<>(original)` no copia los elementos, solo las referencias — el test del compañero pasa con `String` pero no generaliza a objetos mutables.
+2. **String interning y caché de `Integer` (−128..127)** invalidan `assertNotSame` como prueba de copia en esos tipos.
+3. Taxonomía stub / mock / fake y por qué no son intercambiables.
+4. Un `equals()` no sobrescrito hace que `assertEquals` compare identidad **en silencio**.
+
+### ⬆️ JOSE HUGO GRANDE VELASQUEZ — 8.0 → **9.0** (+1.0)
+**Réplicas 2.5 → 3.5.** El informe anterior lo penalizó por dirigirse a "Compañero/a" en genérico. Es un defecto de forma, pero el **contenido de ambas réplicas es plenamente constructivo**: demuestra que `assertEquals` no basta, propone la aserción de comportamiento (`assertFalse(objeto.getElementos().contains(...))` tras mutar el original), **renombra el test** a `constructor_listaOriginalModificada_noCambiaEstadoInterno`, compara `block()` + `assertEquals` frente a `StepVerifier`, y acota cuándo usar `expectNext` / `expectNextMatches` / `expectNextCount`. Cita 4 fuentes.
+
+### ⬆️ DAVID LEANDRO CORREA BELTRAN — 9.0 → **9.5** (+0.5)
+**Profundidad 3.0 → 3.5.** Uno de los **dos únicos alumnos que trabajaron los Ejes 2 y 6** (los abandonados por el curso), con un tratamiento sólido de cobertura vs. corrección y casos límite. Y su réplica aporta una trampa real que nadie más menciona:
+
+> `assertEquals` sobre arrays (`int[]`, `String[]`) **compara referencias, no contenido**, porque los arrays no sobrescriben `equals()`. Hay que usar `assertArrayEquals`.
+
+### ⬆️ HARVEY JOEL FONSECA ESCOBAR — 9.0 → **9.5** (+0.5)
+**Profundidad 3.0 → 3.5.** Sus dos réplicas incorporan material que va más allá del enunciado: `assertAll` para no detener el diagnóstico en la primera aserción fallida, el mecanismo de `@TestInstance(Lifecycle.PER_METHOD)` y por qué `static` lo elude, **pruebas de mutación con PIT** como medida real de eficacia frente a la cobertura de líneas, y `@ParameterizedTest` con `@NullAndEmptySource` para los casos límite.
+
+### ⬆️ DENNIS ALEXANDER ANDRADE GUAMAN — 8.0 → **8.5** (+0.5)
+**Enfoque 1.5 → 2.0.** Se le había penalizado por mezclar concepto con proyecto. Pero él mismo delimita el marco de forma explícita: *"MediTrack sirve como ejemplo cercano para aterrizar estas ideas, pero lo importante aquí no son sus clases, sino los fundamentos que hacen que una prueba sea confiable."* Usa el proyecto como ilustración, no como reporte de avance. Además cierra su aporte planteando una pregunta al foro, y enuncia correctamente el comportamiento de `StepVerifier.create()`.
+
+### ⬆️ JONATHAN MIGUEL MORETA GUAMAN — 6.0 → **6.5** (+0.5)
+**Profundidad 3.0 → 3.5.** Con un solo mensaje, es **el único que advierte que la pregunta detonante no tiene respuesta automática**: *"depende de si la clase sobreescribió `equals()`. Si no lo hizo, hereda el de Object, que compara por identidad, y ahí `assertEquals` fallaría aunque los datos sean idénticos."* Suma el concepto de **"falso verde"** y un relato impecable de la suscripción diferida. Réplicas se mantiene en 1.0 (no participó más).
+
+### ⬇️ MARIBEL JACKELINE AMAGUAÑA REINOSO — 9.0 → **8.5** (−0.5)
+**Profundidad 3.0 → 2.5.** Dos errores técnicos, no uno:
+1. *"`StepVerifier.create(...)` se suscribe internamente al Publisher"* — ya identificado.
+2. *"Cuando un Flux o Mono incluye retardos de tiempo (`delayElements` o `interval`), usar `StepVerifier.create(...)` bloquearía la ejecución"* — no detectado antes. `create()` no bloquea.
+
+Su trabajo por lo demás es bueno: código correcto, `Clock.fixed`, `@RepeatedTest(50, failureThreshold = 1)`, copia superficial vs. profunda y `withVirtualTime`. Réplicas 4.0 se mantiene.
+
+### ⬇️ ANA ALEJANDRA ROSERO CHILUISA — 9.0 → **8.5** (−0.5)
+**Profundidad 3.0 → 2.5.** El informe anterior la clasificó entre quienes enuncian correctamente el comportamiento de `StepVerifier`. Es **ambigua**: escribe *"se suscribe al flujo cuando se ejecuta la verificación"* (correcto) pero después *"En esta prueba, `StepVerifier.create()` se suscribe al flujo devuelto por el servicio"* (impreciso). Sus réplicas son excelentes y mantienen 4.0.
+
+---
+
+## 🔍 Observaciones destacadas (sin efecto en la nota)
+
+**Las dos mejores réplicas del foro** son correcciones técnicas a un compañero, con documentación:
+
+- **Edison Chiluiza:** *"dices que StepVerifier se suscribe al flujo apenas se llama a `create()`, pero según la documentación oficial no es exactamente así: `create()` solo arma el guion de expectativas, la suscripción real ocurre hasta que llamas a un método terminal […] si alguien pone código con efectos secundarios entre el `create()` y el `verifyComplete()` pensando que ya se suscribió, se puede confundir con el orden real de ejecución."*
+
+- **Caterine Muzo** (a Maribel): *"Ambas afirmaciones no pueden ser ciertas a la vez, y la segunda es la correcta: `StepVerifier.create()` solo construye la cadena de expectativas (un `DefaultVerifySubscriber` configurado), pero la suscripción real al Publisher ocurre recién cuando se invoca un método terminal."* Además propone **dividir un test con tres aserciones heterogéneas en tres tests atómicos**, aplicando el principio de "una sola razón para fallar".
+
+**Réplica correctiva más fina sobre la propia argumentación** — Miguel Morocho señala que el compañero invirtió el sentido del argumento: el riesgo no es que ambas listas sean la misma instancia y `assertEquals` no lo detecte, sino que **si el desarrollador olvida la copia defensiva, `assertEquals` pasa igual** porque el contenido es idéntico. Solo `assertNotSame` atrapa ese bug.
+
+**Sin evidencia de copia entre estudiantes.** Ningún par supera el 5 % de coincidencia. La única reutilización textual verificada es el párrafo Milena → Pablo ya descrito.
+
+---
+
+## 📌 Recomendaciones para el próximo foro
+
+1. **Guardar la página con anidamiento** (vista "Mostrar respuestas anidadas") para poder verificar a cuántos compañeros distintos replicó cada alumno. En vista plana ese criterio no es auditable.
+2. **Exigir el aporte en el cuerpo del mensaje, no como adjunto.** El caso de Hugo Montachana bloquea la calificación.
+3. **Asignar ejes por sorteo o por lista.** Los Ejes 4 y 6 recibieron 2 y 1 menciones frente a las 23 y 19 de los Ejes 3 y 5; el debate se concentró casi por completo en dos temas.
+4. **Exigir que el fragmento de test sea en JUnit/Java.** El caso de Pablo Defaz (Python) muestra que el enunciado no lo especifica.
+5. **Cerrar el hueco de la rúbrica.** La banda de Profundidad salta de "Bajo (1)" a "Medio (2)" a "Alto (3–4)" sin definir 1.5 ni 2.5, valores que en la práctica son necesarios; conviene explicitarlos.
+
+---
+
+*Revisión realizada sobre los 128 mensajes de estudiantes. Verificaciones automáticas aplicadas al 100 % del corpus; lectura íntegra de los 44 expedientes.*
+stifica, estudiante por estudiante, **por qué cada criterio recibió el puntaje que recibió**, anclando cada decisión en el descriptor de la rúbrica y citando la evidencia del foro.
 
 ---
 
